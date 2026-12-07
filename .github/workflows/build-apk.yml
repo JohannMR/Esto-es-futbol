@@ -40,6 +40,8 @@ jobs:
 
       - name: Build Debug APK
         run: |
+          export ANDROID_HOME=${ANDROID_HOME:-$ANDROID_SDK_ROOT}
+          echo "sdk.dir=$ANDROID_HOME" > android/local.properties
           cd android
           sed -i 's/\r$//' gradlew || true
           chmod +x gradlew
