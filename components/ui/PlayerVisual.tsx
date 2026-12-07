@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import type { HeroPlayer } from "@/data/heroPortals";
+import { assetPath } from "@/data/appConfig";
 import styles from "./PlayerVisual.module.css";
 
 type PlayerVisualProps = {
@@ -27,7 +28,7 @@ export default function PlayerVisual({
       {showImage ? (
         <img
           className={styles.image}
-          src={player.image ?? ""}
+          src={assetPath(player.image ?? "")}
           alt={player.imageAlt}
           width={720}
           height={960}

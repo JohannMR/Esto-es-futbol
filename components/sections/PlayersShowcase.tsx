@@ -1,6 +1,7 @@
 "use client";
 
 import { useStadiumAudio } from "@/components/providers/AudioContextProvider";
+import { assetPath } from "@/data/appConfig";
 
 import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
@@ -140,7 +141,7 @@ export default function PlayersShowcase() {
                     <div className={`${styles.face} ${styles.faceFront}`}>
                       {player.image ? (
                         <img
-                          src={player.image}
+                          src={assetPath(player.image)}
                           alt={player.name}
                           className={styles.photo}
                           loading="lazy"

@@ -5,6 +5,7 @@ import Hero3DScene from "@/components/canvas/Hero3DScene";
 import BrandLogo from "@/components/ui/BrandLogo";
 import { useStadiumAudio } from "@/components/providers/AudioContextProvider";
 import { heroPortals } from "@/data/heroPortals";
+import { assetPath } from "@/data/appConfig";
 import styles from "./Hero.module.css";
 
 const [entrancePortal, elitePortal, cafeteraPortal] = heroPortals;
@@ -120,7 +121,7 @@ export default function Hero() {
           ref={bgRef}
           className={styles.stadiumBackdrop}
           style={{
-            backgroundImage: `url(${activeMoment.image})`,
+            backgroundImage: `url(${assetPath(activeMoment.image)})`,
             backgroundPosition: "center center",
           }}
           role="img"
@@ -221,7 +222,7 @@ export default function Hero() {
             >
               <div
                 className={styles.visorImage}
-                style={{ backgroundImage: `url(${activeMoment.image})` }}
+                style={{ backgroundImage: `url(${assetPath(activeMoment.image)})` }}
               />
               <div className={styles.visorShade} aria-hidden="true" />
               <div className={styles.visorContent}>

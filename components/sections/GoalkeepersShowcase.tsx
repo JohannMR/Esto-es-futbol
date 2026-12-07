@@ -1,6 +1,7 @@
 "use client";
 
 import { useStadiumAudio } from "@/components/providers/AudioContextProvider";
+import { assetPath } from "@/data/appConfig";
 
 import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
@@ -145,7 +146,7 @@ export default function GoalkeepersShowcase() {
                     {/* Cara frontal */}
                     <div className={`${styles.face} ${styles.faceFront}`}>
                       <img
-                        src={keeper.image}
+                        src={assetPath(keeper.image)}
                         alt={keeper.name}
                         className={styles.photo}
                         loading="lazy"

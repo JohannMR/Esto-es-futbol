@@ -1,6 +1,7 @@
 "use client";
 
 import { heroPortals } from "@/data/heroPortals";
+import { assetPath } from "@/data/appConfig";
 import { useStadiumAudio } from "@/components/providers/AudioContextProvider";
 import styles from "./TalentoCafetero.module.css";
 
@@ -37,7 +38,7 @@ export default function TalentoCafetero() {
             >
               <div className={styles.photoBox}>
                 <img
-                  src={player.image ?? ""}
+                  src={assetPath(player.image ?? "")}
                   alt={player.imageAlt}
                   className={styles.photo}
                   loading="lazy"
