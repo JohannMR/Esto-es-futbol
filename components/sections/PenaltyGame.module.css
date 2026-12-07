@@ -1,0 +1,160 @@
+.section {
+  padding: clamp(3rem, 6vw, 5.5rem) clamp(1rem, 3vw, 2.5rem);
+  background: #050811;
+}
+
+.container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: clamp(1.5rem, 3.5vw, 2.75rem);
+  border-radius: 24px;
+  background: linear-gradient(160deg, rgba(11, 59, 36, 0.32) 0%, rgba(5, 8, 17, 0.96) 65%);
+  border: 1px solid rgba(0, 212, 255, 0.28);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 1.75rem;
+}
+
+.kicker {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.78rem;
+  letter-spacing: 0.2em;
+  color: #00d4ff;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display, "Oxanium", sans-serif);
+  font-weight: 800;
+  font-size: clamp(1.75rem, 4vw, 2.8rem);
+  color: #ffffff;
+  text-transform: uppercase;
+}
+
+.lobby {
+  text-align: center;
+  padding: 2.5rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.lobbyText {
+  max-width: 54ch;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.82);
+  line-height: 1.6;
+}
+
+.startBtn {
+  appearance: none;
+  background: linear-gradient(135deg, #0047ff 0%, #00d4ff 100%);
+  color: #050811;
+  font-family: var(--font-display, "Oxanium", sans-serif);
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border: 0;
+  border-radius: 999px;
+  padding: 1rem 2.2rem;
+  cursor: pointer;
+  box-shadow: 0 12px 32px rgba(0, 212, 255, 0.35);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.startBtn:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 16px 40px rgba(0, 212, 255, 0.5);
+}
+
+.arena {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.scoreboard {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 1.1rem;
+  border-radius: 12px;
+  background: rgba(5, 8, 17, 0.78);
+  border: 1px solid rgba(0, 212, 255, 0.22);
+  font-family: var(--font-mono, monospace);
+  font-size: 0.88rem;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.scoreboard strong {
+  color: #00d4ff;
+}
+
+.resetBtn {
+  appearance: none;
+  background: transparent;
+  border: 1px solid rgba(0, 212, 255, 0.4);
+  color: #00d4ff;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.75rem;
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.canvas {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  min-height: 280px;
+  border-radius: 16px;
+  border: 1px solid rgba(0, 212, 255, 0.3);
+  cursor: crosshair;
+  touch-action: none;
+  display: block;
+}
+
+.banner {
+  margin: 0;
+  text-align: center;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.85rem;
+  color: #00d4ff;
+}
+
+.canvasWrap {
+  position: relative;
+}
+
+.goalOverlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display, "Oxanium", sans-serif);
+  font-weight: 800;
+  font-size: clamp(2.5rem, 7vw, 5rem);
+  letter-spacing: 0.08em;
+  color: #ffffff;
+  text-shadow: 0 0 32px #00d4ff, 0 0 64px #0047ff;
+  pointer-events: none;
+  animation: goalFlash 0.6s ease-out infinite alternate;
+}
+
+@keyframes goalFlash {
+  from {
+    transform: scale(0.95);
+    opacity: 0.85;
+  }
+  to {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}

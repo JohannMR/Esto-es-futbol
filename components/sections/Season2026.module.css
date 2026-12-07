@@ -1,0 +1,110 @@
+.section {
+  padding: clamp(3rem, 6vw, 5.5rem) clamp(1rem, 3vw, 2.5rem);
+  background: #050811;
+}
+
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.header {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto clamp(2rem, 4vw, 3rem);
+}
+
+.kicker {
+  margin: 0 0 0.55rem;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.78rem;
+  letter-spacing: 0.2em;
+  color: #00d4ff;
+}
+
+.title {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-display, "Oxanium", sans-serif);
+  font-weight: 800;
+  font-size: clamp(2rem, 4.5vw, 3.2rem);
+  line-height: 1.05;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.lead {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.78);
+  line-height: 1.6;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.1rem, 2.2vw, 1.75rem);
+}
+
+.card {
+  padding: clamp(1.35rem, 2.5vw, 2rem);
+  border-radius: 20px;
+  background: linear-gradient(
+    145deg,
+    rgba(0, 71, 255, 0.14) 0%,
+    rgba(5, 8, 17, 0.94) 65%
+  );
+  border: 1px solid rgba(0, 212, 255, 0.24);
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  transition: transform 0.22s ease, border-color 0.22s ease,
+    box-shadow 0.22s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: #00d4ff;
+  box-shadow: 0 16px 36px rgba(0, 71, 255, 0.25);
+}
+
+.tag {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  color: #00d4ff;
+}
+
+.cardTitle {
+  margin: 0;
+  font-family: var(--font-display, "Oxanium", sans-serif);
+  font-weight: 800;
+  font-size: 1.4rem;
+  color: #ffffff;
+}
+
+.champion {
+  margin: 0;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.85rem;
+  color: #16a34a;
+  font-weight: 600;
+}
+
+.summary {
+  margin: 0.2rem 0 0;
+  font-size: 0.94rem;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.highlights {
+  margin: 0.4rem 0 0;
+  padding-left: 1.1rem;
+  font-size: 0.84rem;
+  color: rgba(0, 212, 255, 0.88);
+}
+
+@media (max-width: 820px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

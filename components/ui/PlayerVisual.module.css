@@ -1,0 +1,188 @@
+.visual {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #071022;
+  isolation: isolate;
+}
+
+.blue {
+  --accent: var(--electric);
+  --accent-rgb: 0, 71, 255;
+}
+
+.cyan {
+  --accent: var(--cyan);
+  --accent-rgb: 0, 212, 255;
+}
+
+.white {
+  --accent: var(--white);
+  --accent-rgb: 255, 255, 255;
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 15%;
+  filter: saturate(0.95) contrast(1.06) brightness(0.96);
+  transition: transform 0.8s var(--ease-out), filter 0.5s var(--ease-out);
+}
+
+.fallback {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      110% 75% at 50% 10%,
+      rgba(0, 212, 255, 0.24),
+      transparent 58%
+    ),
+    radial-gradient(
+      90% 60% at 50% 108%,
+      rgba(0, 71, 255, 0.34),
+      transparent 64%
+    ),
+    linear-gradient(165deg, #0b1936 0%, #050811 64%, #071226 100%);
+}
+
+.fallbackPitch {
+  position: absolute;
+  inset: 14px;
+  border: 1px solid rgba(0, 212, 255, 0.24);
+  border-radius: 12px;
+  background-image:
+    linear-gradient(rgba(0, 212, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 212, 255, 0.06) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(circle at 50% 42%, #000 20%, transparent 82%);
+}
+
+.fallbackArc {
+  position: absolute;
+  top: 18%;
+  width: 58%;
+  aspect-ratio: 1;
+  border: 1px solid rgba(0, 212, 255, 0.38);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(0, 212, 255, 0.16),
+    transparent 65%
+  );
+  box-shadow:
+    0 0 60px rgba(0, 71, 255, 0.24),
+    inset 0 0 40px rgba(0, 212, 255, 0.12);
+}
+
+.fallbackArc::before {
+  content: "";
+  position: absolute;
+  inset: 14%;
+  border: 1px dashed rgba(255, 255, 255, 0.24);
+  border-radius: 50%;
+}
+
+.fallbackFigure {
+  position: absolute;
+  bottom: 10%;
+  width: min(74%, 340px);
+  height: auto;
+  fill: rgba(5, 8, 17, 0.68);
+  filter: drop-shadow(0 0 28px rgba(0, 212, 255, 0.22));
+}
+
+.fallbackStroke {
+  fill: none;
+  stroke: rgba(0, 212, 255, 0.55);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.fallbackInitials {
+  position: absolute;
+  top: 34%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-display);
+  font-size: clamp(3.6rem, 7.6vw, 6.4rem);
+  font-weight: 800;
+  letter-spacing: -0.06em;
+  line-height: 1;
+  color: var(--white);
+  text-shadow:
+    0 0 24px rgba(0, 212, 255, 0.6),
+    0 0 70px rgba(0, 71, 255, 0.45);
+}
+
+.fallbackBadge {
+  position: absolute;
+  top: 52%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 84%;
+  padding: 0.26rem 0.65rem;
+  border: 1px solid rgba(0, 212, 255, 0.35);
+  border-radius: 999px;
+  background: rgba(5, 8, 17, 0.72);
+  font-family: var(--font-mono);
+  font-size: 0.5rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--cyan);
+  text-align: center;
+}
+
+.scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(5, 8, 17, 0.14) 0%,
+      transparent 20%,
+      transparent 52%,
+      rgba(5, 8, 17, 0.88) 100%
+    ),
+    linear-gradient(
+      90deg,
+      rgba(5, 8, 17, 0.24) 0%,
+      transparent 28%,
+      transparent 76%,
+      rgba(5, 8, 17, 0.22) 100%
+    );
+}
+
+.grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.16;
+  background-image: radial-gradient(
+    rgba(255, 255, 255, 0.14) 0.5px,
+    transparent 0.5px
+  );
+  background-size: 4px 4px;
+  mix-blend-mode: overlay;
+}
+
+@media (hover: hover) {
+  .visual:hover .image {
+    transform: scale(1.04);
+    filter: saturate(1.04) contrast(1.08) brightness(1.02);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .image {
+    transition: none;
+  }
+}
