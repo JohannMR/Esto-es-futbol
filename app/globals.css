@@ -193,3 +193,9 @@ video {
     scroll-behavior: auto !important;
   }
 }
+
+@media (max-width: 768px) {
+  .skip-link {
+    display: none;
+  }
+}

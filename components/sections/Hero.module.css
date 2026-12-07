@@ -2339,3 +2339,7 @@ button.centerEmblem:active {
     aspect-ratio: 16 / 10;
   }
 }
+
+.hudTopClean {
+  padding-top: max(16px, env(safe-area-inset-top));
+}
